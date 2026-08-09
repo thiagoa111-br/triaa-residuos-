@@ -1,0 +1,58 @@
+<!-- arquivo: templates/index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triia - Dashboard de Gestão de Resíduos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #1e293b; padding: 1.2rem 2rem; border-bottom: 2px solid #3b82f6; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.5rem; color: #38bdf8; }
+        .container { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .card { background-color: #1e293b; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); }
+        .card h2 { font-size: 1.1rem; color: #94a3b8; margin-bottom: 1rem; }
+        .video-box { width: 100%; height: auto; border-radius: 8px; overflow: hidden; border: 2px solid #334155; }
+        .video-box img { width: 100%; display: block; }
+        .counter-card { text-align: center; background-color: #0284c7; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; }
+        .counter-card h3 { font-size: 2.5rem; font-weight: bold; }
+        .stat-list { list-style: none; margin-top: 1rem; }
+        .stat-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #334155; text-transform: capitalize; }
+        .stat-count { font-weight: bold; color: #38bdf8; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Triia AI - Sistema de Reconhecimento de Resíduos</h1>
+        <span style="color: #22c55e; font-weight: bold;">● Ao Vivo</span>
+    </header>
+
+    <div class="container">
+        <!-- Lado Esquerdo: Stream da Câmera -->
+        <div class="card">
+            <h2>Transmissão e Análise em Tempo Real (YOLOv11)</h2>
+            <div class="video-box">
+                <img src="/video_feed" alt="Transmissão em tempo real">
+            </div>
+        </div>
+
+        <!-- Lado Direito: Métricas do Sistema -->
+        <div class="card">
+            <h2>Estatísticas de Resíduos</h2>
+            <div class="counter-card">
+                <p>Total de Registros</p>
+                <h3 id="totalGeral">0</h3>
+            </div>
+
+            <h3 style="font-size: 1rem; color: #94a3b8; margin-top: 1.5rem;">Detecções por Categoria</h3>
+            <ul class="stat-list" id="listaCategorias">
+                <li class="stat-item">Aguardando dados...</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Aqui o Flask injeta automaticamente o caminho do seu arquivo script.js que está na pasta static -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
