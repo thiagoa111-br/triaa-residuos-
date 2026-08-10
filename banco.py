@@ -76,6 +76,21 @@ def obter_estatisticas():
         "por_categoria": por_categoria
     }
 
+def obter_historico():
+    """Busca todas as detecções registradas para gerar o relatório CSV."""
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    
+    # Seleciona as colunas correspondentes (puxando 'categoria') e ordena da mais recente para a mais antiga
+    cursor.execute('''
+        SELECT id, categoria, confianca, data_hora 
+        FROM deteccoes 
+        ORDER BY data_hora DESC
+    ''')
+    linhas = cursor.fetchall()
+    conn.close()
+    return linhas
+
 # Se esse arquivo for executado diretamente, ele inicializa o banco de dados
 if __name__ == "__main__":
     init_db()

@@ -1,4 +1,3 @@
-<!-- arquivo: templates/index.html -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -20,6 +19,8 @@
         .stat-list { list-style: none; margin-top: 1rem; }
         .stat-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #334155; text-transform: capitalize; }
         .stat-count { font-weight: bold; color: #38bdf8; }
+        .btn-export { background-color: #22c55e; color: white; padding: 0.4rem 0.8rem; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn-export:hover { background-color: #16a34a; }
     </style>
 </head>
 <body>
@@ -35,11 +36,26 @@
             <div class="video-box">
                 <img src="/video_feed" alt="Transmissão em tempo real">
             </div>
+            
+            <!-- Controle da Barra de Confiança -->
+            <div style="margin-top: 1.5rem; background-color: #334155; padding: 1rem; border-radius: 8px;">
+                <label for="confiancaSlider" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: bold; color: #38bdf8;">
+                    <span>Nível de Confiança da IA:</span>
+                    <span id="valorConfianca">50%</span>
+                </label>
+                <input type="range" id="confiancaSlider" min="10" max="90" step="5" value="50" style="width: 100%; cursor: pointer;">
+            </div>
         </div>
 
         <!-- Lado Direito: Métricas do Sistema -->
         <div class="card">
-            <h2>Estatísticas de Resíduos</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="margin: 0;">Estatísticas de Resíduos</h2>
+                <a href="/api/exportar_relatorio" class="btn-export">
+                    📥 Baixar CSV
+                </a>
+            </div>
+            
             <div class="counter-card">
                 <p>Total de Registros</p>
                 <h3 id="totalGeral">0</h3>
@@ -52,7 +68,6 @@
         </div>
     </div>
 
-    <!-- Aqui o Flask injeta automaticamente o caminho do seu arquivo script.js que está na pasta static -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

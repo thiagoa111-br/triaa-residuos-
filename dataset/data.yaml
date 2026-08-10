@@ -1,0 +1,10 @@
+path: C:/triia/dataset
+train: train/images
+val: val/images
+
+names:
+  0: plastico
+  1: papel
+  2: metal
+  3: vidro
+  4: organico
