@@ -10,7 +10,7 @@ def treinar_modelo():
         epochs=50,
         imgsz=640,
         batch=16,
-        device="cpu",                   # Use 'cpu' se não tiver placa de vídeo dedicada da Nvidia
+        device=0,                   # Use 'cpu' se não tiver placa de vídeo dedicada da Nvidia
         name="triia_residuos_model"
     )
 

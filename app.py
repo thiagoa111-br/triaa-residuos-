@@ -8,7 +8,9 @@ import csv
 
 app = Flask(__name__)
 banco.init_db()
-model = YOLO("yolo11n.pt")
+
+# Aqui está a alteração: agora o sistema usa o seu modelo treinado!
+model = YOLO("best.pt")
 
 ultimo_registro = 0
 confianca_atual = 0.5 
