@@ -1,15 +1,17 @@
-// arquivo: static/script.js
+// Atualiza o dashboard e envia configuracoes para o servidor Flask.
 
-// --- PARTE 1: Atualiza as estatísticas a cada 2 segundos ---
+const intervaloEstatisticas = 2000;
+
 async function atualizarEstatisticas() {
     try {
+        // Busca apenas os dados; o video continua no endpoint MJPEG.
         const res = await fetch('/api/estatisticas');
         const data = await res.json();
         
-        // Atualiza o contador total na tela
+        // Atualiza o indicador principal do dashboard.
         document.getElementById('totalGeral').innerText = data.total_geral;
         
-        // Limpa e recria a lista de categorias
+        // Recria a lista para refletir as contagens mais recentes.
         const lista = document.getElementById('listaCategorias');
         lista.innerHTML = '';
         
@@ -18,11 +20,16 @@ async function atualizarEstatisticas() {
         if (entradas.length === 0) {
             lista.innerHTML = '<li class="stat-item">Nenhum resíduo registrado ainda.</li>';
         } else {
-            // Padronizado: usa 'categoria' e 'quantidade' para manter o padrão do projeto
+            // textContent evita interpretar nomes de categorias como HTML.
             entradas.forEach(([categoria, quantidade]) => {
                 const li = document.createElement('li');
                 li.className = 'stat-item';
-                li.innerHTML = `<span>${categoria}</span><span class="stat-count">${quantidade}</span>`;
+                const nome = document.createElement('span');
+                nome.textContent = categoria;
+                const total = document.createElement('span');
+                total.className = 'stat-count';
+                total.textContent = quantidade;
+                li.append(nome, total);
                 lista.appendChild(li);
             });
         }
@@ -31,32 +38,35 @@ async function atualizarEstatisticas() {
     }
 }
 
-// Inicia a atualização automática
-setInterval(atualizarEstatisticas, 2000);
+// Faz a primeira consulta imediatamente e repete a cada dois segundos.
+setInterval(atualizarEstatisticas, intervaloEstatisticas);
 atualizarEstatisticas();
 
 
-// --- PARTE 2: Controle da Barra de Confiança da IA ---
+// Controle do limiar de confianca usado pelo modelo no servidor.
 const slider = document.getElementById('confiancaSlider');
 const valorTexto = document.getElementById('valorConfianca');
 
 if (slider) {
     slider.addEventListener('input', async function() {
-        // 1. Atualiza a porcentagem exibida na tela
+        // Atualiza a porcentagem exibida antes de enviar a requisicao.
         valorTexto.innerText = this.value + '%';
         
-        // 2. Converte a porcentagem para decimal (ex: 50 vira 0.5)
+        // O backend espera um valor decimal entre 0.1 e 0.9.
         const valorDecimal = this.value / 100;
 
-        // 3. Envia o novo valor para o servidor Python
+        // O servidor aplica o novo valor nas proximas inferencias.
         try {
-            await fetch('/api/set_confianca', {
+            const resposta = await fetch('/api/set_confianca', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ confianca: valorDecimal })
             });
+            if (!resposta.ok) {
+                throw new Error('O servidor rejeitou o nível de confiança.');
+            }
         } catch (err) {
             console.error("Erro ao enviar nova confiança:", err);
         }

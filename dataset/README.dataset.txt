@@ -1,5 +1,5 @@
-# Clasificador-residuos > 2026-08-10 5:07pm
-https://universe.roboflow.com/thiago-afonso/clasificador-residuos-nuf8z
+# triia > 2026-08-15 10:54am
+https://universe.roboflow.com/thiago-afonso/triia
 
 Provided by a Roboflow user
 License: CC BY 4.0

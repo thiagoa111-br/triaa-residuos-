@@ -1,11 +1,15 @@
+"""Executa o detector YOLO diretamente em uma janela OpenCV."""
+
 import cv2
 from ultralytics import YOLO
 
 def testar_webcam():
-    # 1. Carrega o modelo que você acabou de treinar
+    """Testa o modelo treinado sem iniciar o servidor Flask."""
+
+    # Carrega o modelo uma vez antes do loop de captura.
     model = YOLO("best.pt")
 
-    # 2. Inicia a webcam (0 costuma ser a webcam integrada do notebook)
+    # O indice 0 normalmente representa a webcam principal do computador.
     cap = cv2.VideoCapture(0)
 
     if not cap.isOpened():
@@ -21,16 +25,16 @@ def testar_webcam():
             print("Não foi possível ler a imagem da câmera.")
             break
 
-        # 3. Processa a imagem na IA (exige pelo menos 50% de confiança para mostrar)
-        results = model.predict(source=frame, conf=0.5, verbose=False)
+        # Ajuste este limiar para equilibrar falsos positivos e falsos negativos.
+        results = model.predict(source=frame, conf=0.60, verbose=False)
 
-        # 4. Desenha as caixas e rótulos no vídeo
+        # Desenha no frame as caixas e os nomes previstos pelo modelo.
         frame_anotado = results[0].plot()
 
-        # 5. Mostra o resultado na tela
+        # Exibe a imagem anotada em uma janela local.
         cv2.imshow("TRIIA - Identificador de Resíduos", frame_anotado)
 
-        # Se pressionar a tecla 'q', fecha a janela
+        # A tecla q encerra o loop e libera a webcam.
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
 

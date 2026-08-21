@@ -2,12 +2,12 @@ train: ../train/images
 val: ../valid/images
 test: ../test/images
 
-nc: 11
-names: ['Metal-Blando', 'Metal-Lata', 'Organico-Fruta', 'Organico-Restos de comida', 'Organico-Verduras', 'Papel-Carton', 'Papel-Hoja blanca', 'Papel-Hoja_Colores', 'Plastico-Bolsa', 'Plastico-Botella', 'Plastico-tapers']
+nc: 1
+names: ['plastico']
 
 roboflow:
   workspace: thiago-afonso
-  project: clasificador-residuos-nuf8z
+  project: triia
   version: 1
   license: CC BY 4.0
-  url: https://universe.roboflow.com/thiago-afonso/clasificador-residuos-nuf8z/dataset/1
+  url: https://universe.roboflow.com/thiago-afonso/triia/dataset/1

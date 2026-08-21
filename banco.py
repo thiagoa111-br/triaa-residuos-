@@ -1,13 +1,15 @@
-# Importa a biblioteca nativa do Python para trabalhar com o banco de dados SQLite
+"""Camada de persistencia das deteccoes do TRIIA usando SQLite."""
+
+# SQLite e suficiente para o prototipo porque nao exige um servidor separado.
 import sqlite3
 # Importa a biblioteca para pegar a data e hora atuais do computador
 from datetime import datetime
 
-# Define o nome do arquivo que vai guardar as informações
+# O caminho e relativo ao diretorio em que a aplicacao e executada.
 DB_NAME = "residuos.db"
 
 def init_db():
-    """Cria a tabela no banco de dados na primeira vez que o sistema rodar."""
+    """Cria a tabela principal caso ela ainda nao exista."""
     # Abre uma conexão com o arquivo do banco de dados (se não existir, ele cria o arquivo)
     conn = sqlite3.connect(DB_NAME)
     # Cria um 'cursor', que é o objeto usado para executar os comandos SQL
@@ -31,7 +33,7 @@ def init_db():
     conn.close()
 
 def registrar_deteccao(categoria, confianca):
-    """Salva uma nova detecção que a IA acabou de fazer."""
+    """Salva uma deteccao com categoria, confianca e horario da captura."""
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     
@@ -48,7 +50,7 @@ def registrar_deteccao(categoria, confianca):
     conn.close()
 
 def obter_estatisticas():
-    """Busca no banco de dados a contagem de tudo o que já foi detectado."""
+    """Retorna o total geral e a contagem agrupada por categoria."""
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     
@@ -77,7 +79,7 @@ def obter_estatisticas():
     }
 
 def obter_historico():
-    """Busca todas as detecções registradas para gerar o relatório CSV."""
+    """Retorna as deteccoes da mais recente para a mais antiga."""
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
     

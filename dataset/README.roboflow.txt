@@ -1,8 +1,8 @@
 
-Clasificador-residuos - v1 2026-08-10 5:07pm
+triia - v1 2026-08-15 10:54am
 ==============================
 
-This dataset was exported via roboflow.com on August 10, 2026 at 8:43 PM GMT
+This dataset was exported via roboflow.com on August 15, 2026 at 1:55 PM GMT
 
 Roboflow is an end-to-end computer vision platform that helps you
 * collaborate with your team on computer vision projects
@@ -17,12 +17,11 @@ visit https://github.com/roboflow/notebooks
 
 To find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com
 
-The dataset includes 785 images.
-Clasificador-residuos are annotated in YOLOv11 format.
+The dataset includes 11 images.
+Triia are annotated in YOLOv11 format.
 
 The following pre-processing was applied to each image:
 * Auto-orientation of pixel data (with EXIF-orientation stripping)
-* Resize to 640x640 (Stretch)
 
 No image augmentation techniques were applied.
 

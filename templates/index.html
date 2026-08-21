@@ -26,7 +26,7 @@
 <body>
     <header>
         <h1>Triia AI - Sistema de Reconhecimento de Resíduos</h1>
-        <span style="color: #22c55e; font-weight: bold;">● Ao Vivo</span>
+        <span aria-label="Sistema ao vivo" style="color: #22c55e; font-weight: bold;">● Ao Vivo</span>
     </header>
 
     <div class="container">
@@ -43,7 +43,7 @@
                     <span>Nível de Confiança da IA:</span>
                     <span id="valorConfianca">50%</span>
                 </label>
-                <input type="range" id="confiancaSlider" min="10" max="90" step="5" value="50" style="width: 100%; cursor: pointer;">
+                <input type="range" id="confiancaSlider" min="10" max="90" step="5" value="50" style="width: 100%; cursor: pointer;" aria-describedby="valorConfianca">
             </div>
         </div>
 
