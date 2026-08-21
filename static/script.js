@@ -41,34 +41,3 @@ async function atualizarEstatisticas() {
 // Faz a primeira consulta imediatamente e repete a cada dois segundos.
 setInterval(atualizarEstatisticas, intervaloEstatisticas);
 atualizarEstatisticas();
-
-
-// Controle do limiar de confianca usado pelo modelo no servidor.
-const slider = document.getElementById('confiancaSlider');
-const valorTexto = document.getElementById('valorConfianca');
-
-if (slider) {
-    slider.addEventListener('input', async function() {
-        // Atualiza a porcentagem exibida antes de enviar a requisicao.
-        valorTexto.innerText = this.value + '%';
-        
-        // O backend espera um valor decimal entre 0.1 e 0.9.
-        const valorDecimal = this.value / 100;
-
-        // O servidor aplica o novo valor nas proximas inferencias.
-        try {
-            const resposta = await fetch('/api/set_confianca', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ confianca: valorDecimal })
-            });
-            if (!resposta.ok) {
-                throw new Error('O servidor rejeitou o nível de confiança.');
-            }
-        } catch (err) {
-            console.error("Erro ao enviar nova confiança:", err);
-        }
-    });
-}
