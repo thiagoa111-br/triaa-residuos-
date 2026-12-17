@@ -1,3 +1,32 @@
 node_modules/
 dist/
 .tmp/
+
+# Ambientes e caches locais
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Saídas locais de treino e cópias de segurança
+runs/
+backups/
+relatorios/
+logs/
+coverage/
+
+# Configurações locais de ferramentas
+.vscode/
+.claude/
+
+# Banco e pesos gerados localmente
+*.db
+*.sqlite
+*.sqlite3
+*.pt
+*.log
