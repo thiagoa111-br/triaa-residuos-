@@ -32,12 +32,19 @@ async function atualizarEstatisticas() {
             entradas.forEach(([categoria, quantidade]) => {
                 const li = document.createElement('li');
                 li.className = 'stat-item';
+                li.dataset.category = categoria;
+                const label = document.createElement('span');
+                label.className = 'stat-name';
+                const dot = document.createElement('span');
+                dot.className = 'stat-dot';
+                dot.setAttribute('aria-hidden', 'true');
                 const nome = document.createElement('span');
                 nome.textContent = categoria;
+                label.append(dot, nome);
                 const total = document.createElement('span');
                 total.className = 'stat-count';
                 total.textContent = String(quantidade);
-                li.append(nome, total);
+                li.append(label, total);
                 lista.appendChild(li);
             });
         }
@@ -75,14 +82,18 @@ async function atualizarStatus() {
         if (!response.ok) throw new Error('Servidor indisponível.');
         const data: { status: InferenceState; mensagem: string; confianca: number } = await response.json();
         const labels = { rodando: 'Ao vivo', iniciando: 'Iniciando câmera', parado: 'Parado', erro: 'Indisponível' };
-        element('statusSistema').textContent = labels[data.status] || data.status;
+        const status = element('statusSistema');
+        status.dataset.state = data.status;
+        status.textContent = labels[data.status] || data.status;
         element('mensagemSistema').textContent = data.mensagem || '';
         if (document.activeElement !== controleConfianca) {
             controleConfianca.value = String(Math.round(data.confianca * 100));
             valorConfianca.textContent = `${controleConfianca.value}%`;
         }
     } catch (error) {
-        element('statusSistema').textContent = 'Desconectado';
+        const status = element('statusSistema');
+        status.dataset.state = 'erro';
+        status.textContent = 'Desconectado';
         element('mensagemSistema').textContent = (error instanceof Error ? error.message : String(error));
     }
 }
