@@ -5,46 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Triia - Dashboard de Gestão de Resíduos</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #e9f7ee; color: #173b2a; display: flex; flex-direction: column; min-height: 100vh; }
-        header { background-color: #c9efd5; padding: 1.2rem 2rem; border-bottom: 2px solid #43a866; display: flex; justify-content: space-between; align-items: center; }
-        header h1 { font-size: 1.5rem; color: #176b3a; }
-        .container { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
-        .card { background-color: #ffffff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(35, 105, 60, 0.12); }
-        .card h2 { font-size: 1.1rem; color: #35634a; margin-bottom: 1rem; }
-        .video-box { width: 100%; height: auto; border-radius: 8px; overflow: hidden; border: 2px solid #9bd7ad; }
-        .video-box img { width: 100%; display: block; }
-        .counter-card { text-align: center; background-color: #8ed9a5; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; color: #164d2d; }
-        .counter-card h3 { font-size: 2.5rem; font-weight: bold; }
-        .stat-list { list-style: none; margin-top: 1rem; }
-        .stat-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #cce8d4; text-transform: capitalize; }
-        .stat-count { font-weight: bold; color: #23864a; }
-        .btn-export { background-color: #329957; color: white; padding: 0.4rem 0.8rem; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(35, 105, 60, 0.2); }
-        .btn-export:hover { background-color: #247a43; }
+        :root { --ink: #17342d; --muted: #6b8179; --paper: #f7faf5; --panel: #ffffff; --line: #dce8df; --green: #1d765d; --mint: #d8f0df; --lime: #c9e86b; --shadow: 0 18px 45px rgba(28, 72, 57, .10); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: radial-gradient(circle at 8% 0%, #e3f2df 0, transparent 30%), var(--paper); color: var(--ink); display: flex; flex-direction: column; min-height: 100vh; font-family: 'Trebuchet MS', 'Segoe UI', sans-serif; }
+        header { padding: 1.45rem clamp(1.25rem, 4vw, 4rem); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.76); backdrop-filter: blur(12px); }
+        .brand { display: flex; align-items: center; gap: .8rem; }
+        .brand-mark { width: 2.45rem; height: 2.45rem; display: grid; place-items: center; border-radius: 9px; background: var(--green); color: var(--lime); font-family: Georgia, serif; font-size: 1.4rem; font-weight: bold; }
+        header h1 { font-family: Georgia, serif; font-size: clamp(1.05rem, 2vw, 1.45rem); letter-spacing: .01em; }
+        .live { display: flex; align-items: center; gap: .5rem; color: var(--green); font-size: .75rem; font-weight: bold; letter-spacing: .11em; text-transform: uppercase; }
+        .live::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: #70ba4b; box-shadow: 0 0 0 5px #e2f1d8; }
+        .container { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, .8fr); gap: 1.4rem; padding: clamp(1.25rem, 4vw, 3.6rem); max-width: 1500px; margin: 0 auto; width: 100%; }
+        .card { background: var(--panel); border: 1px solid rgba(220,232,223,.8); border-radius: 14px; padding: clamp(1.1rem, 2.5vw, 1.7rem); box-shadow: var(--shadow); animation: rise .55s ease both; }
+        .card:nth-child(2) { animation-delay: .08s; }
+        .card h2 { font-family: Georgia, serif; font-size: 1.22rem; font-weight: normal; margin-bottom: .35rem; }
+        .eyebrow { color: var(--green); font-size: .68rem; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .55rem; }
+        .subheading { color: var(--muted); font-size: .82rem; margin-bottom: 1.2rem; }
+        .video-box { width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; border: 7px solid #edf5ed; background: #183d34; position: relative; }
+        .video-box::after { content: 'ANALISE AO VIVO'; position: absolute; top: 1rem; left: 1rem; padding: .38rem .6rem; color: #fff; background: rgba(21,55,46,.78); border-radius: 4px; font-size: .61rem; letter-spacing: .12em; }
+        .video-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .metrics-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+        .btn-export { display: inline-flex; align-items: center; gap: .45rem; background: var(--green); color: white; padding: .62rem .8rem; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: .72rem; white-space: nowrap; transition: transform .2s, background .2s; }
+        .btn-export::before { content: '\2193'; font-size: 1rem; line-height: .7; }
+        .btn-export:hover { background: #155944; transform: translateY(-2px); }
+        .counter-card { position: relative; overflow: hidden; background: var(--mint); padding: 1.25rem 1.4rem; border-radius: 9px; margin-bottom: 1.5rem; color: var(--ink); }
+        .counter-card::after { content: ''; position: absolute; right: -1rem; bottom: -2rem; width: 6rem; height: 6rem; border: 1.4rem solid rgba(255,255,255,.4); border-radius: 50%; }
+        .counter-card p { color: var(--green); font-size: .72rem; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+        .counter-card h3 { font-family: Georgia, serif; font-size: 3.25rem; font-weight: normal; line-height: 1.15; margin-top: .35rem; }
+        .section-label { color: var(--muted); font-size: .72rem; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+        .stat-list { list-style: none; margin-top: .8rem; }
+        .stat-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem .1rem; border-bottom: 1px solid var(--line); text-transform: capitalize; font-size: .9rem; }
+        .stat-count { min-width: 2rem; padding: .2rem .45rem; border-radius: 4px; background: #eef6d8; color: var(--green); font-weight: bold; text-align: center; }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 780px) { header { padding: 1rem 1.1rem; } .brand h1 { max-width: 210px; line-height: 1.15; } .container { grid-template-columns: 1fr; padding: 1.1rem; } .video-box { aspect-ratio: 4 / 3; } }
+        @media (max-width: 420px) { .live { font-size: 0; } .metrics-head { align-items: center; } .btn-export { padding: .55rem .65rem; } }
     </style>
 </head>
 <body>
     <header>
-        <h1>Triia AI - Sistema de Reconhecimento de Resíduos</h1>
-        <span aria-label="Sistema ao vivo" style="color: #22c55e; font-weight: bold;">● Ao Vivo</span>
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">T</div>
+            <h1>Triia AI <span style="font-family: 'Trebuchet MS', sans-serif; font-weight: normal;">/ reconhecimento de residuos</span></h1>
+        </div>
+        <span class="live" id="statusSistema" role="status">Iniciando</span>
     </header>
 
     <div class="container">
         <!-- Lado Esquerdo: Stream da Câmera -->
         <div class="card">
-            <h2>Transmissão e Análise em Tempo Real (YOLOv11)</h2>
+            <p class="eyebrow">Central de monitoramento</p>
+            <h2>Transmissao e analise em tempo real</h2>
+            <p class="subheading">A câmera registra apenas plástico, orgânico e metal.</p>
             <div class="video-box">
                 <img src="/video_feed" alt="Transmissão em tempo real">
             </div>
+            <p id="mensagemSistema" role="status" class="subheading"></p>
+            <label for="confianca">Confiança mínima: <output id="valorConfianca">50%</output></label>
+            <input id="confianca" type="range" min="10" max="90" value="50" step="5">
             
         </div>
 
         <!-- Lado Direito: Métricas do Sistema -->
         <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h2 style="margin: 0;">Estatísticas de Resíduos</h2>
+            <div class="metrics-head">
+                <div>
+                    <p class="eyebrow">Resumo operacional</p>
+                    <h2>Estatisticas</h2>
+                </div>
                 <a href="/api/exportar_relatorio" class="btn-export">
-                    📥 Baixar CSV
+                    Baixar CSV
                 </a>
             </div>
             
@@ -53,13 +81,13 @@
                 <h3 id="totalGeral">0</h3>
             </div>
 
-            <h3 style="font-size: 1rem; color: #94a3b8; margin-top: 1.5rem;">Detecções por Categoria</h3>
+            <h3 class="section-label">Deteccoes por categoria</h3>
             <ul class="stat-list" id="listaCategorias">
                 <li class="stat-item">Aguardando dados...</li>
             </ul>
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script type="module" src="/static/script.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-train: dataset/train/images
-val: dataset/valid/images
-test: dataset/test/images
-
-nc: 1
-names: ['plástico']
+﻿path: C:/triia/dataset
+train: train/images
+val: valid/images
+test: test/images
+nc: 3
+names: ['plastico', 'organico', 'metal']

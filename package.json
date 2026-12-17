@@ -1,0 +1,20 @@
+{
+  "name": "triia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard TRIIA em TypeScript e Node.js com YOLO em processo Python",
+  "engines": { "node": ">=24.15.0" },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "npm run build && node dist/server.js",
+    "test": "npm run build && node --test dist/test/server.test.js",
+    "train": "npm run build && node dist/scripts/train.js",
+    "dataset": "npm run build && node dist/scripts/dataset.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}
